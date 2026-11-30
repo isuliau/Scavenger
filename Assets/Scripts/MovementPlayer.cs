@@ -11,8 +11,9 @@ public class MovementPlayer : MonoBehaviour
     private Animator anim;
     public InventoryManager inventoryManager;
     private int slot;
+    public BuyNewIsland Lock;
 Rigidbody2D rb;
-private EnterShop shop;
+public EnterShop shop;
 
     void Awake()
     {
@@ -39,21 +40,10 @@ private EnterShop shop;
         
      if (slot != -1) inventoryManager.PlayerHotbar(slot);
     }
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Shop"))
-        {
-            shop = collision.GetComponent<EnterShop>();
-        }
-    }
-
-    void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.GetComponent<EnterShop>() == shop) shop = null;
-    }
 
     public void  E()
     {
         if(shop != null) shop.E();
+        if(Lock != null) Lock.EE();
     }
 }

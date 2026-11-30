@@ -45,6 +45,7 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
         if(eventData.button == PointerEventData.InputButton.Right)
         {
             OnRightclick();
+             
         }
     }
     public void SetItem(string newName, int newQuantity, Sprite newSprite)

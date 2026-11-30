@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnterShop : MonoBehaviour
 {
-    public bool close = false;
+    private bool close = false;
     public BuildManager buildManager;
     public InventoryOpenAndClose inventoryOpenAndClose;
     public Sprite Epressed;
@@ -19,6 +19,7 @@ public class EnterShop : MonoBehaviour
       {
           if (!buildManager.isBuild) gameObject.transform.GetChild(0).gameObject.SetActive(true);
           close = true;
+          collision.GetComponent<MovementPlayer>().shop = this;
       }
     }
      void OnTriggerExit2D(Collider2D collision)
@@ -27,6 +28,7 @@ public class EnterShop : MonoBehaviour
         {
             gameObject.transform.GetChild(0).gameObject.SetActive(false);
             close = false;
+            if(collision.GetComponent<MovementPlayer>().shop == this)collision.GetComponent<MovementPlayer>().shop = null;
         }
     }
     

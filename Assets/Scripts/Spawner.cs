@@ -42,7 +42,7 @@ public class Spawner : MonoBehaviour
             }
         }
     }
-    private void RandomTile()
+    public void RandomTile()
     { if(validTilePositions.Count > 0){
         int randomindex = UnityEngine.Random.Range(0, validTilePositions.Count);
         cellPosition = validTilePositions[randomindex];
