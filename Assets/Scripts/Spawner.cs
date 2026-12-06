@@ -22,11 +22,9 @@ public class Spawner : MonoBehaviour
     private void Start()
     {
         SaveAllTiles();
-        InvokeRepeating(nameof(RandomTile), 0, spawnInterval);
-        for (int i = 0; i < 5; i++)
-        {
-            RandomTile();
-        }
+        
+        StartCoroutine(repeatcallRandomTile());
+        for(int i = 0; i < 5; i++) RandomTile();
     }
     
     private void SaveAllTiles()
@@ -41,6 +39,16 @@ public class Spawner : MonoBehaviour
                 validTilePositions.Add(pos);
             }
         }
+        validTilePositions.Remove(new Vector3Int(4,0,0));
+        validTilePositions.Remove(new Vector3Int(-4,0,0));
+        validTilePositions.Remove(new Vector3Int(0,4,0));
+        validTilePositions.Remove(new Vector3Int(0,-4,0));
+    }
+public IEnumerator repeatcallRandomTile()
+    {
+        RandomTile();
+        yield return new WaitForSeconds(spawnInterval);
+        StartCoroutine(repeatcallRandomTile());
     }
     public void RandomTile()
     { if(validTilePositions.Count > 0){
@@ -54,6 +62,6 @@ public class Spawner : MonoBehaviour
         else ObjectClone = Instantiate(objectToSpawn2, spawnPos, quaternion.identity);
         ObjectClone.SetActive(true);
         }
-        else return;
+         return;
     }
 }

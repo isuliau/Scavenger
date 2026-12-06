@@ -2,8 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.EventSystems;
 using Image = UnityEngine.UI.Image;
-using UnityEditor.Search;
-using UnityEditor.Experimental.GraphView;
+
 
 public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 {

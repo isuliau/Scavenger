@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -9,9 +10,11 @@ public class accept : MonoBehaviour, IPointerClickHandler
     private int mult;
     public void OnPointerClick(PointerEventData eventData)
     {
+
+
          if(eventData.button != PointerEventData.InputButton.Left) return;
-        if(buyslot.itemName == "Wood") mult = 1;
-        else if(buyslot.itemName == "Stone") mult = 2;
+        if(buyslot.itemName == "Wood") mult = 2;
+        else if(buyslot.itemName == "Stone") mult = 1;
         else mult = 1;
         sellvalue = mult*buyslot.quantity;
         money.money = money.money + sellvalue;

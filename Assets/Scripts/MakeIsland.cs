@@ -1,11 +1,7 @@
 using UnityEngine;
-using TMPro;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
+using UnityEngine.AI;
 using UnityEngine.Tilemaps;
-using UnityEditor;
-using Unity.Mathematics;
-using System.Runtime.CompilerServices;
+
 
 public class MakeIsland : MonoBehaviour
 {
@@ -17,70 +13,87 @@ public class MakeIsland : MonoBehaviour
     public int n;
      public GameObject lockPrefab;   
     private Vector3Int lockposition;
-private GameObject spawnerr;
-
-// direction 1 = u 2 = d 3 = r 4 = l
+    
+int xMin, yMin, opposite, islands,price;
+float originalspawninterval;
+    // direction 1 = u 2 = d 3 = r 4 = l
+    void Start()
+    {
+        originalspawninterval=spawner.spawnInterval;
+        price = lockPrefab.GetComponent<BuyNewIsland>().price;
+    }
     public void MakeExtension(Transform Lockposition, int direction)
     {
         lockposition = Tilemap.WorldToCell(Lockposition.position);
-        if(direction == 1){
-        for(int x = 0; x<n;x++)
+        islands++; spawner.spawnInterval =  originalspawninterval/islands;
+        switch (direction)
+        {
+            case 1: xMin = lockposition.x - n/2; yMin = lockposition.y+1; break;
+            case 2: xMin = lockposition.x - n/2; yMin = lockposition.y-n; break;
+            case 3: xMin = lockposition.x + 1; yMin = lockposition.y- n/2; break;
+            case 4: xMin = lockposition.x - n; yMin = lockposition.y- n/2; break;
+            
+        }
+        price = Mathf.RoundToInt(price *1.2f);
+           for (int x = 0; x < n; x++)
         {
             for (int y = 0; y < n; y++)
             {
-                cellPosition = new Vector3Int(x+lockposition.x-n/2, y+lockposition.y+1, 0);
+                cellPosition = new Vector3Int(xMin + x, yMin + y, 0);
                 water.SetTile(cellPosition, null);
                 Tilemap.SetTile(cellPosition, tileBase);
                 spawner.validTilePositions.Add(cellPosition);
+                RemoveBlockedLocks();  
             }
         }
-        }
-        if (direction == 2)
-{
-    for (int x = 0; x < n; x++)
+
+Locks(xMin, yMin, direction);
+SetPrice();
+}
+     public void Locks(int xMin, int yMin, int cameFrom)
     {
-        for (int y = 0; y < n; y++)
-        {
-            cellPosition = new Vector3Int(x + lockposition.x - n / 2, lockposition.y - 1 - y, 0);
-            water.SetTile(cellPosition, null);
-            Tilemap.SetTile(cellPosition, tileBase);
-            spawner.validTilePositions.Add(cellPosition);
-        }
+        int xMax = xMin + n - 1;
+        int yMax = yMin + n - 1;
+        int cx = (xMin + xMax) / 2;
+        int cy = (yMin + yMax) / 2;
+ if(cameFrom % 2 == 1) opposite = cameFrom + 1;
+ else opposite = cameFrom - 1;
+
+        if (opposite != 1) PlaceLock(new Vector3Int(cx, yMax, 0), new Vector3Int(cx, yMax + 1, 0), 1);
+        if (opposite != 2) PlaceLock(new Vector3Int(cx, yMin, 0), new Vector3Int(cx, yMin - 1, 0), 2);
+        if (opposite != 3) PlaceLock(new Vector3Int(xMax, cy, 0), new Vector3Int(xMax + 1, cy, 0), 3);
+        if (opposite != 4) PlaceLock(new Vector3Int(xMin, cy, 0), new Vector3Int(xMin - 1, cy, 0), 4);
     }
-}
-        if(direction == 3){
-        for(int x = 0; x<n;x++)
-        {
-            for (int y = 0; y < n; y++)
-            {
-                cellPosition = new Vector3Int(x+lockposition.x+1, y+lockposition.y-n/2, 0);
-                water.SetTile(cellPosition, null);
-                Tilemap.SetTile(cellPosition, tileBase);
-                spawner.validTilePositions.Add(cellPosition);
-            }
-        }
-        }
-        if (direction == 4)
-{
-    for (int x = 0; x < n; x++)
+    private void PlaceLock(Vector3Int edgeCell, Vector3Int outsideCell, int direct)
     {
-        for (int y = 0; y < n; y++)
-        {
-            cellPosition = new Vector3Int(lockposition.x - 1 - x, y + lockposition.y - n / 2, 0);
-            water.SetTile(cellPosition, null);
-            Tilemap.SetTile(cellPosition, tileBase);
-            spawner.validTilePositions.Add(cellPosition);
-        }
+        if (Tilemap.HasTile(outsideCell)) return;
+        Vector3 worldPos = Tilemap.GetCellCenterWorld(edgeCell);
+        GameObject newLock = Instantiate(lockPrefab, worldPos, Quaternion.identity);
+        newLock.GetComponent<BuyNewIsland>().direction = direct;
     }
-}
-spawnerr= Instantiate(spawner.gameObject, new Vector3(0,0,0), quaternion.identity);
-for(int p = 0; p<5; p++)
-spawnerr.GetComponent<Spawner>().RandomTile();
-}
-    public void Locks(int position)
+    private void RemoveBlockedLocks()
+{
+    foreach (BuyNewIsland l in FindObjectsByType<BuyNewIsland>(FindObjectsSortMode.None))
     {
-        
+        Vector3Int cell = Tilemap.WorldToCell(l.transform.position);
+        Vector3Int outside = cell;
+        switch (l.direction)
+        {
+            case 1: outside += Vector3Int.up;    break;
+            case 2: outside += Vector3Int.down;  break;
+            case 3: outside += Vector3Int.right; break;
+            case 4: outside += Vector3Int.left;  break;
+        }
+        if (Tilemap.HasTile(outside)) l.Remove();
     }
     
+}
+private void SetPrice()
+{
+    foreach (BuyNewIsland l in FindObjectsByType<BuyNewIsland>(FindObjectsSortMode.None))
+    {
+        l.price = price;
+    }
     
+}
 }
