@@ -39,7 +39,7 @@ public class tree : MonoBehaviour
          if (hasDroppedWood)return;
           if( !collision.CompareTag("Weapon") ) return;
           if((!collision.GetComponent<Cursor>().breaksTrees && istree) || (!collision.GetComponent<Cursor>().breaksRock && !istree)) return;
-        if(slider.transform.localScale.x > 0.1f) return;
+        if(slider.transform.localScale.x > 0.05f) return;
         hasDroppedWood = true;
         GetComponent<Collider2D>().enabled = false;
         spawner.validTilePositions.Add(spawner.Tilemap.WorldToCell(transform.position - Vector3.up * 0.25f));

@@ -14,7 +14,7 @@ public class MakeIsland : MonoBehaviour
      public GameObject lockPrefab;   
     private Vector3Int lockposition;
     
-int xMin, yMin, opposite, islands,price;
+public int xMin, yMin, opposite, islands,price;
 float originalspawninterval;
     // direction 1 = u 2 = d 3 = r 4 = l
     void Start()

@@ -82,12 +82,14 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 public void RefreshCursor()
     {
     if (itemsprite != background) CursorspriteRenderer.sprite = itemsprite;
-    else {CursorspriteRenderer.sprite = mouse; cursor.GetComponent<Cursor>().damage = 5;}
+    else {CursorspriteRenderer.sprite = mouse; cursor.GetComponent<Cursor>().damage = 2;}
     if (itemName == "Wood") scaleSprite = new Vector3(0.3f, 0.3f, 1);
     else if (itemName == "Stone") scaleSprite = new Vector3(0.2f, 0.2f, 1);
-    else if (itemName == "Pickaxe") {scaleSprite = new Vector3(0.3f, 0.3f, 1); cursor.GetComponent<Cursor>().damage = 10;}
-    else if (itemName == "Axe") {scaleSprite = new Vector3(0.3f, 0.3f, 1);cursor.GetComponent<Cursor>().damage = 10;} 
-    else {scaleSprite = new Vector3(1, 1, 1); cursor.GetComponent<Cursor>().damage = 5;}
+    else if (itemName == "Pickaxe") {scaleSprite = new Vector3(0.3f, 0.3f, 1); cursor.GetComponent<Cursor>().damage = 5;}
+    else if (itemName == "Axe") {scaleSprite = new Vector3(0.3f, 0.3f, 1);cursor.GetComponent<Cursor>().damage = 5;} 
+        else if (itemName == "StonePickaxe") {scaleSprite = new Vector3(0.3f, 0.3f, 1); cursor.GetComponent<Cursor>().damage = 10;}
+    else if (itemName == "StoneAxe") {scaleSprite = new Vector3(0.3f, 0.3f, 1);cursor.GetComponent<Cursor>().damage = 10;} 
+    else {scaleSprite = new Vector3(1, 1, 1); cursor.GetComponent<Cursor>().damage = 2;}
     cursor.transform.localScale = scaleSprite;
     if (CursorspriteRenderer.sprite != mouse && itemName != "Axe") cursor.GetComponent<Cursor>().breaksTrees = false;
     else cursor.GetComponent<Cursor>().breaksTrees = true;

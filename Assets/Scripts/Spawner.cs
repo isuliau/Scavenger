@@ -11,7 +11,7 @@ public class Spawner : MonoBehaviour
     public Tilemap Tilemap;          
     public GameObject objectToSpawn1;
     public GameObject objectToSpawn2;        
-    public float spawnInterval = 5f;       
+    public float spawnInterval;       
     Vector3Int cellPosition;
     BoundsInt bounds;
     
