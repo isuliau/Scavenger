@@ -91,9 +91,9 @@ public void RefreshCursor()
     else if (itemName == "StoneAxe") {scaleSprite = new Vector3(0.3f, 0.3f, 1);cursor.GetComponent<Cursor>().damage = 10;} 
     else {scaleSprite = new Vector3(1, 1, 1); cursor.GetComponent<Cursor>().damage = 2;}
     cursor.transform.localScale = scaleSprite;
-    if (CursorspriteRenderer.sprite != mouse && itemName != "Axe") cursor.GetComponent<Cursor>().breaksTrees = false;
+    if (CursorspriteRenderer.sprite != mouse && itemName != "Axe" && itemName != "StoneAxe") cursor.GetComponent<Cursor>().breaksTrees = false;
     else cursor.GetComponent<Cursor>().breaksTrees = true;
-    if (CursorspriteRenderer.sprite == mouse || itemName != "Pickaxe")  cursor.GetComponent<Cursor>().breaksRock = false;
+    if (CursorspriteRenderer.sprite == mouse || itemName != "Pickaxe" && itemName != "StonePickaxe")  cursor.GetComponent<Cursor>().breaksRock = false;
     else cursor.GetComponent<Cursor>().breaksRock = true;
     }
 }
