@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b08ceb78e3b2495b8d808a5860e66794, type: 3}
+  m_Name: Hellgrounds
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AutoTile
+  m_DefaultSprite: {fileID: -1987094980, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+  m_DefaultGameObject: {fileID: 0}
+  m_DefaultColliderType: 1
+  m_MaskType: 0
+  m_Random: 0
+  m_PhysicsShapeCheck: 0
+  m_AutoTileDictionary:
+    keyData: 01000000020000000300000004000000050000000c000000080000000a0000000f000000
+    valueData:
+    - spriteList:
+      - {fileID: -808114624, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -8178861582273046455, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: 979304718, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -1602787100, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -1825237454, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -1864924078, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: 1357941159, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -1487147137, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+    - spriteList:
+      - {fileID: -1987094980, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+      textureList:
+      - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+  m_TextureList:
+  - {fileID: 2800000, guid: ebed5b720f9582b4485c02f0664bc963, type: 3}
+  m_TextureScaleList:
+  - 1.01

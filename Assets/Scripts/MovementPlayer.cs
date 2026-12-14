@@ -42,8 +42,9 @@ public class MovementPlayer : MonoBehaviour
     }
 
 
-    public void E()
-    {
-        interactor.Interact();
-    }
+    public void E(InputAction.CallbackContext context)
+{
+    if (!context.performed) return;
+    interactor.Interact();
+}
 }

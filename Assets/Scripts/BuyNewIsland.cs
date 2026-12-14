@@ -10,7 +10,7 @@ public class BuyNewIsland : Interactable
 
     protected override void Awake()
     {
-        base.Awake();
+       base.Awake();
         makeIsland = GameObject.Find("IslandBuilder").GetComponent<MakeIsland>();
         money = GameObject.Find("CanvasInventory").transform.GetChild(4).GetComponent<Money>();
     }
@@ -28,7 +28,6 @@ public class BuyNewIsland : Interactable
         money.money -= price;
         money.SetMoney();
         makeIsland.MakeExtension(transform, direction);
-        Destroy(gameObject);
     }
 
     public void Remove()

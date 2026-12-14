@@ -31,7 +31,7 @@ public class PlayerInteractor : MonoBehaviour
         if (!screens.IsOpen)
         {
             float bestDist = float.MaxValue;
-            foreach (var i in nearby)
+            foreach (Interactable i in nearby)
             {
                 if (!i.CanInteract) continue;
                 float d = ((Vector2)i.transform.position - (Vector2)transform.position).sqrMagnitude;

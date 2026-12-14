@@ -1,8 +1,7 @@
 using UnityEngine;
 using Unity.Mathematics;
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEngine.UIElements;
+
 
 public class tree : MonoBehaviour
 {
@@ -21,13 +20,14 @@ public class tree : MonoBehaviour
     private Vector3 basePosition;
     private Coroutine shakeCoroutine;
     public bool istree;
-    void Start()
+    void Awake()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         originalPosition = transform;
         sliderTransform = slider.transform;
         basePosition = originalPosition.position;
     }
+    
     void Update()
     {
     gradient = Mathf.MoveTowards(gradient, 1, colorRecoverySpeed * Time.deltaTime);
@@ -45,6 +45,7 @@ public class tree : MonoBehaviour
         spawner.validTilePositions.Add(spawner.Tilemap.WorldToCell(transform.position - Vector3.up * 0.25f));
 
         GameObject ObjectClone = Instantiate(item, transform.position, quaternion.identity);
+        ObjectClone.GetComponent<item>().touched = false;   
         ObjectClone.SetActive(true);
         Destroy(gameObject);
     }
@@ -52,9 +53,7 @@ public class tree : MonoBehaviour
     {
         Vector3 scale = sliderTransform.localScale;
         scale.x = Mathf.Max(0f, scale.x - damage/100);
-        StartCoroutine(ShakeForseconds());
         sliderTransform.localScale = scale;
-
         gradient = 0f;
         StartShake();
     }

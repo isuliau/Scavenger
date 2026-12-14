@@ -378,6 +378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 454de2369e3f0c84cb1a38f0be48572d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuyNewIsland
+  prompt: {fileID: 0}
   makeIsland: {fileID: 0}
   direction: 4
   money: {fileID: 0}
@@ -438,7 +439,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3066080463051195100}
   - component: {fileID: 7984816847367321642}
-  - component: {fileID: 2435817871273259907}
   m_Layer: 0
   m_Name: E
   m_TagString: Untagged
@@ -522,15 +522,3 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2435817871273259907
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6530232053519775192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e65040aaaeee9bc4b973ba619dce42e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Epressable
