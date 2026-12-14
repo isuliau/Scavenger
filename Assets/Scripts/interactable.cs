@@ -29,6 +29,7 @@ public abstract class Interactable : MonoBehaviour
 
     protected virtual void OnTriggerExit2D(Collider2D collision)
     {
+        if(collision.tag != "Player") return;
         var interactor = collision.GetComponentInParent<PlayerInteractor>();
         if (interactor != null) interactor.Unregister(this);
     }
